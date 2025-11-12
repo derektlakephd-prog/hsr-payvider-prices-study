@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact of Insurer Acquisitions of Physician Practices | Derek T. Lake</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Source+Serif+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Base & Typography --- */
+        :root {
+            --primary-blue: #005A9C;
+            --dark-blue: #003d6b;
+            --light-blue-bg: #f5f9fc;
+            --dark-text: #212529;
+            --body-text: #333;
+            --border-color: #dee2e6;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--body-text);
+            background-color: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            color: var(--dark-text);
+            line-height: 1.3;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 { font-size: 2.4rem; margin-bottom: 0.5rem; }
+        h2 { font-size: 2rem; margin-top: 2.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+        h3 { font-size: 1.5rem; font-weight: 600; color: var(--primary-blue); margin-top: 1.5rem; }
+        h4 { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; color: #555; margin-top: 1.5rem; }
+
+        p {
+            margin-bottom: 1.25rem;
+        }
+
+        a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--dark-blue);
+            text-decoration: underline;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* For journal titles */
+        em {
+            font-style: italic;
+        }
+
+        /* Figure Notes */
+        .figure-note {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 0.9rem;
+            color: #555;
+            font-style: italic;
+            margin-top: -0.5rem; /* Pulls note closer to figure */
+            margin-bottom: 1.5rem;
+        }
+
+        .affiliation-text {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #555;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .affiliation-text p {
+            margin-bottom: 0.25rem;
+            line-height: 1.4;
+        }
+
+        .contact-info {
+            font-family: 'Lato', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-text);
+        }
+
+        /* --- Layout & Navigation --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero-section {
+            padding: 3rem 0 2rem 0;
+            background-color: var(--light-blue-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-section .authors {
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            color: #444;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-section .abstract {
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--primary-blue);
+        }
+
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 0.75rem 0;
+        }
+
+        .nav-bar ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-bar li {
+            margin: 0 1.25rem;
+        }
+
+        .nav-bar a {
+            font-family: 'Lato', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            color: var(--body-text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s ease, border-bottom 0.2s ease;
+        }
+
+        .nav-bar a:hover {
+            color: var(--primary-blue);
+            border-bottom: 2px solid var(--primary-blue);
+            text-decoration: none;
+        }
+
+        section {
+            padding: 2.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        /* --- Styled Components --- */
+        .btn {
+            display: inline-block;
+            font-family: 'Lato', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .btn-outline {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--light-blue-bg);
+            color: var(--dark-blue);
+            text-decoration: none;
+        }
+
+        .core-finding {
+            background-color: var(--light-blue-bg);
+            border-left: 5px solid var(--primary-blue);
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            font-size: 1.1rem;
+        }
+
+        .core-finding p {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .core-finding p:last-child {
+            margin-bottom: 0;
+        }
+
+        .why-box {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem 2rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+        }
+
+        .why-box h3 {
+            margin-top: 0;
+            color: var(--dark-text);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .why-box ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .why-box li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .why-box li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--primary-blue);
+            font-weight: 900;
+            font-size: 1.2rem;
+            line-height: 1.1;
+        }
+
+        .why-box li:last-child {
+            margin-bottom: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1>The Impact of Health Insurer Acquisitions of Physician Practices on Prices and Patient Visits</h1>
+            <p class="authors">
+                Derek T. Lake¹, Lawrence Casalino¹, Michael Richards², Sean Nicholson², Rahul Fernandez¹, Brendan O'Connell¹, Manyao Zhang¹, Robert Tyler Braun¹
+            </p>
+            <p class="contact-info">
+                Contact: <a href="mailto:del2018@med.cornell.edu">del2018@med.cornell.edu</a>
+            </p>
+            <div class="affiliation-text">
+                <p>¹ Department of Population Health Sciences, Weill Cornell Medicine, New York, New York, USA</p>
+                <p>² Brooks School of Public Policy, Cornell University, Ithaca, New York, USA</p>
+            </div>
+            <p class="abstract">
+                We created a new national database to track physician practice acquisitions by insurers, focusing on Optum. Using a stacked difference-in-differences design, we investigated the impact on prices and visits for competing health plans. We found that while acquisitions on average did not result in significant price changes, this finding masks significant variation. The largest acquisitions (namely DaVita) were associated with price increases, while smaller ones were not. This suggests antitrust scrutiny should focus on the market power of the acquired practice, not just the change in ownership.
+            </p>
+            <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/1475-6773.70025" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View Official Article at HSR</a>
+        </div>
+    </header>
+
+    <nav class="nav-bar">
+        <div class="container">
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#research">The Research</a></li>
+                <li><a href="#methods">Methods & Data</a></li>
+                <li><a href="#findings">Key Findings</a></li>
+                <li><a href="#implications">Implications</a></li>
+                <li><a href="#paper">The Full Paper</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <div class="core-finding">
+                <p>We found that Optum's acquisition of physician practices did not, on average, lead to higher prices for competing insurers' enrollees.</p>
+                <p>However, this average effect masks crucial differences. Price increases were concentrated in a single, large acquisition (DaVita) of a practice that already had significant market power. This suggests that the characteristics of the acquired practice are more influential than the change in ownership alone.</p>
+            </div>
+
+            <div class="why-box">
+                <h3>Why This Paper Matters</h3>
+                <ul>
+                    <li><strong>What was known?</strong> Nothing. Prior to this, there were no studies exploring insurer acquisitions of physician practices.</li>
+                    <li><strong>What this study adds (1):</strong> Provides the first empirical evidence on this new form of vertical integration, informing the ongoing antitrust investigation into UHG.</li>
+                    <li><strong>What this study adds (2):</strong> Shows that broad concerns about acquisitions "raising rivals' costs" may be overstated for the average acquisition.</li>
+                    <li><strong>What this study adds (3):</strong> Demonstrates that antitrust scrutiny remains critical for large-scale acquisitions of practices that already hold significant market power.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="research">
+            <h2>The Research: "Payviders" and Raising Rivals' Costs</h2>
+            <p>Large health insurers like UnitedHealth Group (Optum) are rapidly acquiring physician practices, creating integrated "Payviders."</p>
+            <p>Theoretically, this could increase efficiency by providing capital, improving IT, and enabling participation in alternative payment models.</p>
+            <p>The major antitrust concern, however, is the potential for "raising rivals' costs." An insurer that owns a large physician network could charge higher prices to competing insurers for access to those doctors, or give preferential access to its own members, harming rivals' enrollees.</p>
+            <p>Our question was: Do Optum's acquisitions lead to higher prices or reduced patient volume for these rival plans? We used commercial claims from competing (non-UHG) insurers to find out.</p>
+        </section>
+
+        <section id="methods">
+            <h2>Methods & Data: A Stacked DID Design</h2>
+            
+            <h4>Data Source 1: The Acquisition Database</h4>
+            <p>We built a novel database (2007-2023) of 44 Optum-acquired practices. We identified practices using S&P Capital IQ, SEC filings, and insurer websites, and identified physicians using Medicare MD-PPAS data and web-scraping.</p>
+
+            <h4>Data Source 2: The Claims Data</h4>
+            <p>We used HCCI commercial claims (2014-2021) from three large non-UHG insurers, representing 56% of the U.S. commercial market.</p>
+
+            <h4>The Design</h4>
+            <p>We used a stacked Difference-in-Differences (DID) design. We compared 12 practices acquired between 2015-2019 (the "treated" group) to a control group of non-acquired practices located in the same geographic markets (HRRs).</p>
+            <img src="eFigure2_Final.png" alt="Unadjusted Trends in Prices and Claims">
+            <p class="figure-note">eFigure 2: Unadjusted trends show prices were already higher at acquired practices, but trends appeared parallel before acquisition.</p>
+
+            <h4>Outcomes</h4>
+            <ul>
+                <li><strong>Prices:</strong> Allowed amounts for new (CPT 99203) and established (CPT 99213) patient visits.</li>
+                <li><strong>Volume:</strong> Number of claims for new (99201-99205) and established (99211-99215) patient visits.</li>
+            </ul>
+            
+            <a href="Appendix.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Deep Dive: Full Statistical Methods</a>
+            <a href="eFigure3_Final.png" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Sensitivity Analysis</a>
+        </section>
+
+        <section id="findings">
+            <h2>Key Findings: An Average of 'No Effect' Hides the Real Story</h2>
+            
+            <h4>Finding 1: The "Average" Effect (All Acquisitions Pooled)</h4>
+            <p>First, we looked at the average effect across all 12 acquisitions. The event study (Figure 1) shows that, on average, there was no statistically significant change in prices or patient volume for competing insurers. However, we noted that acquired practices already had significantly higher prices than control practices before being acquired (see Appendix eTable VI).</p>
+            <img src="Figure1_Final.png" alt="Event Study Estimates of Price and Claims Volume Changes Following Optum Acquisition (Pooled)">
+            <p class="figure-note">Figure 1: Pooled event study. Panels A & B (Prices) and C-E (Volume) show no significant average post-acquisition effects.</p>
+
+            <h4>Finding 2: The "Real Story" (Heterogeneity by Acquired Practice)</h4>
+            <p>This "no effect" average is misleading. We found the effect depends entirely on the acquisition. The 2019 Q2 acquisition of DaVita (the largest in our sample) drove all the results. As Figure 2 shows, the DaVita acquisition (Panels A/B) was associated with sustained price increases for competing insurers. In contrast, for all other (non-DaVita) acquisitions (Panels C/D), we found no significant price increases.</p>
+            <img src="Figure2_Final.png" alt="Event Study Estimates of Price Changes for DaVita vs. Non-DaVita Practices">
+            <p class="figure-note">Figure 2: Price changes for DaVita (A, B) vs. Non-DaVita (C, D) acquisitions. Only the large DaVita acquisition was associated with price increases.</p>
+
+            <h4>Finding 3: Patient Volume</h4>
+            <p>We found suggestive declines in patient volume (Figure 3), but the findings were not precise and were also primarily driven by the DaVita acquisition.</p>
+            <img src="Figure3_Final.png" alt="Event Study Estimates of Claims Volume Changes for DaVita vs. Non-DaVita Practices">
+            <p class="figure-note">Figure 3: Claims volume changes for DaVita (A, B) vs. Non-DaVita (C, D) acquisitions.</p>
+
+        </section>
+
+        <section id="implications">
+            <h2>Implications & Limitations</h2>
+            
+            <h4>Implications</h4>
+            <p>Our findings indicate that, once the DaVita acquisition is excluded, Optum ownership did not improve acquired practices' ability to command higher prices from UHG's competitors. Practices with greater market share (like DaVita) appear more likely to exhibit price increases.</p>
+            <p>This pattern of results underscores the importance of considering heterogeneity in the potential impact of payer-provider integration. Research and policy inferences may be more nuanced, or even reversed, when diverse transactions are pooled together.</p>
+
+            <h4>Limitations</h4>
+            <ul>
+                <li>Our analysis relied on claims data from three major non-UHG insurers and cannot observe UHG's in-network claims.</li>
+                <li>The seven-quarter post-acquisition observation period may not fully capture long-term effects due to implementation lags and multi-year contracting cycles.</li>
+                <li>Our data cannot capture potential changes in the network status (e.g., tiering) or patients' cost-sharing, which are important dimensions.</li>
+            </ul>
+        </section>
+
+        <section id="paper" style="border-bottom: none;">
+            <h2>Read the Full Study</h2>
+            <p>This research was published in <em>Health Services Research</em>.</p>
+            <p><strong>Full Citation:</strong> Lake, D. T., Casalino, L., Richards, M., Nicholson, S., Fernandez, R., O'Connell, B., Zhang, M., & Braun, R. T. (2025). The Impact of Health Insurer Acquisitions of Physician Practices on Prices and Patient Visits. <em>Health Services Research</em>.</p>
+            
+            <div>
+                <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/1475-6773.70025" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View Official Article at HSR</a>
+                <a href="Appendix.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Download Supplemental Appendix</a>
+                <a href="#" class="btn btn-outline" id="download-link">Download This Webpage (HTML)</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- Script for HTML Download Button ---
+        const downloadLink = document.getElementById('download-link');
+        if (downloadLink) {
+            downloadLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Create a Blob from the current page's HTML
+                const pageHTML = document.documentElement.outerHTML;
+                const blob = new Blob([pageHTML], {type: 'text/html'});
+                
+                // Create a temporary URL
+                const url = URL.createObjectURL(blob);
+                
+                // Create a temporary <a> element to trigger the download
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'lake_optum_acquisition_study.html'; // Set the file name
+                
+                // Trigger the download
+                a.click();
+                
+                // Clean up the temporary URL
+                URL.revokeObjectURL(url);
+            });
+        }
+    </script>
+
+</body>
+</html>
